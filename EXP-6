@@ -1,0 +1,126 @@
+import java.util.*;
+
+class Employee {
+    String name;
+    int age;
+    double salary;
+
+    Employee(String name, int age, double salary) {
+        this.name = name;
+        this.age = age;
+        this.salary = salary;
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{name='" + name + "', age=" + age + ", salary=" + salary + "}";
+    }
+}
+
+public class partA {
+    public static void main(String[] args) {
+        List<Employee> employees = new ArrayList<>();
+        employees.add(new Employee("Alice", 30, 50000));
+        employees.add(new Employee("Bob", 25, 60000));
+        employees.add(new Employee("Charlie", 28, 55000));
+
+        // Sort by name
+        employees.sort((e1, e2) -> e1.name.compareTo(e2.name));
+        System.out.println("Sorted by name: " + employees);
+
+        // Sort by age
+        employees.sort((e1, e2) -> Integer.compare(e1.age, e2.age));
+        System.out.println("Sorted by age: " + employees);
+
+        // Sort by salary descending
+        employees.sort((e1, e2) -> Double.compare(e2.salary, e1.salary));
+        System.out.println("Sorted by salary (descending): " + employees);
+    }
+}
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+class Student {
+    String name;
+    double marks;
+
+    Student(String name, double marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + marks + ")";
+    }
+}
+
+public class partB {
+    public static void main(String[] args) {
+        List<Student> students = Arrays.asList(
+                new Student("Alice", 82),
+                new Student("Bob", 70),
+                new Student("Charlie", 90),
+                new Student("David", 65)
+        );
+
+        // Filter students with marks > 75, sort by marks, display names
+        List<String> topStudents = students.stream()
+                .filter(s -> s.marks > 75)
+                .sorted((s1, s2) -> Double.compare(s1.marks, s2.marks))
+                .map(s -> s.name)
+                .collect(Collectors.toList());
+
+        System.out.println("Students scoring above 75% sorted by marks: " + topStudents);
+    }
+}
+
+import java.util.*;
+import java.util.stream.*;
+import java.util.Optional;
+
+class Product {
+    String name;
+    double price;
+    String category;
+
+    Product(String name, double price, String category) {
+        this.name = name;
+        this.price = price;
+        this.category = category;
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + price + ")";
+    }
+}
+
+public class partC {
+    public static void main(String[] args) {
+        List<Product> products = Arrays.asList(
+                new Product("Laptop", 800, "Electronics"),
+                new Product("Smartphone", 500, "Electronics"),
+                new Product("Shirt", 40, "Clothing"),
+                new Product("Jeans", 60, "Clothing"),
+                new Product("Book", 20, "Stationery")
+        );
+
+        // Group products by category
+        Map<String, List<Product>> grouped = products.stream()
+                .collect(Collectors.groupingBy(p -> p.category));
+        System.out.println("Grouped by category: " + grouped);
+
+        // Find most expensive product in each category
+        Map<String, Optional<Product>> maxPricePerCategory = products.stream()
+                .collect(Collectors.groupingBy(p -> p.category,
+                        Collectors.maxBy(Comparator.comparingDouble(p -> p.price))));
+        System.out.println("Most expensive product per category: " + maxPricePerCategory);
+
+        // Calculate average price of all products
+        double avgPrice = products.stream()
+                .collect(Collectors.averagingDouble(p -> p.price));
+        System.out.println("Average price of all products: " + avgPrice);
+    }
+}
